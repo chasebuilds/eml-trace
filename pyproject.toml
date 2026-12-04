@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eml-trace"
+version = "0.1.0"
+description = "Offline email header and authentication forensics: Received chain, SPF/DKIM/DMARC alignment, offline DKIM verification, phishing indicators."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "chasebuilds" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["email", "dkim", "dmarc", "spf", "arc", "phishing", "forensics", "eml"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Communications :: Email",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+crypto = ["cryptography>=42"]
+dev = ["pytest>=8", "ruff>=0.6", "cryptography>=42"]
+
+[project.urls]
+Homepage = "https://github.com/chasebuilds/eml-trace"
+
+[project.scripts]
+eml-trace = "eml_trace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests", "eval"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# RUF001-003: confusable characters are the point of this tool's test data.
+# E501: rule tables and fixtures keep long lines readable.
+ignore = ["RUF001", "RUF002", "RUF003", "E501", "SIM108"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["eml_trace", "conftest"]

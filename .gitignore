@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+out/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+# generated corpora and reports
+corpus/
+*.eml.html
+report*.html
+# never commit real mail or keys
+*.msg
+*.pem
+*.key
