@@ -195,6 +195,10 @@ python eval/run_eval.py
 
 The tests cover Received parsing across MTA shapes, date parsing, RFC 6376 canonicalization vectors, DKIM verify positive and negative (tampered header, tampered body, `l=`, wrong and revoked keys, a signature made by the `cryptography` package and checked by the pure-Python path), alignment truth tables, confusables, every indicator positive and negative, SARIF shape, determinism, and a seeded fuzz test that feeds malformed headers through every stage and renderer. CI runs ruff and pytest on Ubuntu and Windows with Python 3.11 and 3.14, with `cryptography` installed so the cross-check tests run.
 
+## Related projects
+
+- [dmarc-lens](https://github.com/chasebuilds/dmarc-lens): reads DMARC aggregate reports to see who sends as your domain and when it is safe to move to reject.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
