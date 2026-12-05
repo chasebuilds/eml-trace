@@ -198,6 +198,7 @@ The tests cover Received parsing across MTA shapes, date parsing, RFC 6376 canon
 ## Related projects
 
 - [dmarc-lens](https://github.com/chasebuilds/dmarc-lens): reads DMARC aggregate reports to see who sends as your domain and when it is safe to move to reject.
+- [pcap-lite](https://github.com/chasebuilds/pcap-lite): from-scratch PCAP/PCAPNG parser with DNS, beacon and scan triage
 
 ## License
 
